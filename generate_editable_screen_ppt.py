@@ -132,12 +132,13 @@ def draw_site_header(slide, y=0.34, active_menu="", dark=False):
 
     add_rect(slide, 0, y, 13.333, 0.56, fill_color=bg, border_color=border, border_pt=0.75)
 
-    # Company Logo Image (첨부된 로고 이미지 반영)
-    if dark:
-        add_rect(slide, 0.50, y + 0.08, 1.98, 0.40, fill_color=C_WHITE, rounded=True)
-        add_pic_safe(slide, "company-logo.png", 0.58, y + 0.11, 1.82, 0.34)
-    else:
-        add_pic_safe(slide, "company-logo.png", 0.55, y + 0.10, 1.88, 0.36)
+    # MS Vector Logo (네이비·블루 공식 컬러 통일 적용)
+    add_rect(slide, 0.55, y + 0.11, 0.34, 0.34, fill_color=C_BLUE_SOFT,
+             border_color=C_BLUE, border_pt=1.1, rounded=True)
+    add_text(slide, 0.55, y + 0.11, 0.34, 0.34, "MS", size_pt=8.5, bold=True,
+             color=C_BLUE_DARK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, line_space_pt=0)
+    add_text(slide, 0.96, y + 0.08, 2.3, 0.22, "(주)미래세상환경연구소", size_pt=9.5, bold=True, color=fg, line_space_pt=0)
+    add_text(slide, 0.96, y + 0.30, 2.5, 0.18, "MS ENVIRONMENT RESEARCH INSTITUTE", size_pt=6.0, color=sub_fg, line_space_pt=0)
 
     # 4 Top Menus
     menus = ["회사소개", "사업분야", "기술연구", "고객지원"]
@@ -173,18 +174,17 @@ def draw_subpage_hero(slide, depth1, page_title, banner_img, y=0.90):
 
 
 def draw_site_footer(slide, y=6.58):
-    """공통 다크 푸터 (#1D1D1F) + 첨부 로고 + Family Site 버튼"""
+    """공통 다크 푸터 (#1D1D1F) + 네이비·블루 MS 벡터 로고 + Family Site 버튼"""
     h = 7.5 - y
     add_rect(slide, 0, y, 13.333, h, fill_color=C_FOOTER)
-    add_rect(slide, 0.52, y + 0.06, 1.54, 0.30, fill_color=C_WHITE, rounded=True)
-    add_pic_safe(slide, "company-logo.png", 0.58, y + 0.08, 1.42, 0.26)
-    add_text(slide, 2.20, y + 0.10, 8.0, 0.24,
-             "주소: 인천광역시 남동구 은봉로 52 1동 907호~909호(논현동, NIC지식산업센터)",
-             size_pt=7.5, color=RGBColor(0xE5, 0xE7, 0xEB))
-    add_text(slide, 0.55, y + 0.40, 8.6, 0.22,
-             "TEL: 032-818-2300  |  FAX: 032-818-2400  |  E-mail: mseri@mseri.co.kr",
+    add_rect(slide, 0.55, y + 0.08, 0.30, 0.30, fill_color=C_BLUE_SOFT, border_color=C_BLUE, border_pt=1.0, rounded=True)
+    add_text(slide, 0.55, y + 0.08, 0.30, 0.30, "MS", size_pt=7.5, bold=True, color=C_BLUE_DARK,
+             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, line_space_pt=0)
+    add_text(slide, 0.92, y + 0.09, 2.8, 0.26, "(주)미래세상환경연구소", size_pt=10, bold=True, color=C_WHITE)
+    add_text(slide, 0.55, y + 0.41, 8.8, 0.22,
+             "주소: 인천광역시 남동구 은봉로 52 1동 907호~909호(논현동, NIC지식산업센터)  |  TEL: 032-818-2300  |  FAX: 032-818-2400  |  E-mail: mseri@mseri.co.kr",
              size_pt=7.5, color=RGBColor(0xD1, 0xD5, 0xDB))
-    add_text(slide, 0.55, y + 0.64, 8.8, 0.22,
+    add_text(slide, 0.55, y + 0.65, 8.8, 0.22,
              "개인정보처리방침   |   © 2026. (주)미래세상환경연구소 (MS ENVIRONMENT RESEARCH INSTITUTE Co.,LTD). All Rights Reserved.",
              size_pt=7.0, color=RGBColor(0x86, 0x86, 0x8B))
     add_pill(slide, 10.45, y + 0.24, 1.85, 0.36, "Family Site   ▴", fill_color=C_FOOTER, text_color=C_WHITE,
@@ -298,7 +298,7 @@ def build_ppt():
     add_rect(s, 9.55, 5.18, 3.23, 1.80, fill_color=C_WHITE, border_color=C_BLUE, border_pt=1.0, rounded=True)
     add_text(s, 9.72, 5.30, 2.90, 0.28, "타이포그래피 & 인터랙션 규칙", size_pt=10, bold=True, color=C_BLUE)
     add_text(s, 9.72, 5.64, 2.90, 1.25,
-             "• 국문: Pretendard Variable (400~700)\n• 영문: Albert Sans (500~800)\n• 메인: 3섹션 풀스크린 스크롤 스냅 (Our Impact 제외)\n• 헤더/푸터: 첨부 공식 로고 이미지 적용\n• 서브: 홈+2단 필(Pill) LNB / 인증서 팝업",
+             "• 국문: Pretendard Variable (400~700)\n• 영문: Albert Sans (500~800)\n• 메인: 3섹션 풀스크린 스크롤 스냅 (Our Impact 제외)\n• 헤더/푸터: 네이비·블루 공식 MS 로고 통일\n• 서브: 홈+2단 필(Pill) LNB / 인증서 팝업",
              size_pt=8.3, color=C_STEEL, line_space_pt=3)
 
     # =========================================================================
@@ -427,7 +427,7 @@ def build_ppt():
              "• 01. Our Mission (백그라운드 영상 히어로)\n"
              "• 02. Business (3대 주력사업 가로 아코디언)\n"
              "• 03. Our Service (The First Goal + MS 지구본)\n"
-             "• Footer (첨부 로고 · 연락처 · Family Site)",
+             "• Footer (네이비·블루 MS 로고 · 연락처 · Family Site)",
              size_pt=8.3, color=C_STEEL, line_space_pt=3)
 
     draw_site_footer(s, y=6.58)
@@ -777,7 +777,7 @@ def build_ppt():
 
     add_rect(s, 0.55, 5.78, 4.95, 0.66, fill_color=C_CLOUD, border_color=C_LINE, rounded=True)
     add_text(s, 0.68, 5.83, 4.70, 0.56,
-             "[레이어 팝업 기능] 카드 클릭 시 원본 스캔 이미지 모달 오픈\n• 좌/우 화살표(←/→) 7종 연속 탐색 · ESC 닫기 · 새 창 원본 열기 지원",
+             "[레이어 팝업 기능] 카드 클릭 시 원본 스캔 이미지 모달 오픈\n• 좌/우 화살표(←/→) 7종 연속 탐색 · ESC 및 닫기(×) 버튼 지원",
              size_pt=7.5, color=C_STEEL, line_space_pt=2)
 
     # Right: Native Editable Equipment Table (Representative rows from 66 total)

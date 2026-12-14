@@ -9,7 +9,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
 } from 'lucide-react';
 import SubPageLayout from '../components/SubPageLayout';
 import {
@@ -196,26 +195,14 @@ export function CertificatesPage({ onOpenPrivacy }) {
                 </h3>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <a
-                  href={activeCert.image}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="certModalActionBtn"
-                  title="새 창에서 원본 이미지 열기"
-                >
-                  <ExternalLink size={16} />
-                  <span>새 창 열기</span>
-                </a>
-                <button
-                  type="button"
-                  className="certModalCloseBtn"
-                  onClick={() => setSelectedIdx(null)}
-                  aria-label="팝업 닫기"
-                >
-                  <X size={22} />
-                </button>
-              </div>
+              <button
+                type="button"
+                className="certModalCloseBtn"
+                onClick={() => setSelectedIdx(null)}
+                aria-label="팝업 닫기"
+              >
+                <X size={22} />
+              </button>
             </div>
 
             <div className="certModalBody">
