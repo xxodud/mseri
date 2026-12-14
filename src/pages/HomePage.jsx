@@ -4,18 +4,12 @@ import { ArrowRight, ChevronUp } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import DottedGlobe from '../components/DottedGlobe';
-import {
-  CORE_BUSINESS_CARDS,
-  MAIN_GOAL_DATA,
-  IMPACT_MARQUEE_ROW1,
-  IMPACT_MARQUEE_ROW2,
-} from '../data/siteData';
+import { CORE_BUSINESS_CARDS, MAIN_GOAL_DATA } from '../data/siteData';
 
 const SECTIONS = [
   { id: 'section-hero', label: 'Our Mission' },
   { id: 'section-business', label: 'Business' },
   { id: 'section-service', label: 'Our Service' },
-  { id: 'section-impact', label: 'Our Impact' },
 ];
 
 export default function HomePage({ onOpenPrivacy }) {
@@ -66,14 +60,11 @@ export default function HomePage({ onOpenPrivacy }) {
     }
   };
 
-  const row1Double = [...IMPACT_MARQUEE_ROW1, ...IMPACT_MARQUEE_ROW1];
-  const row2Double = [...IMPACT_MARQUEE_ROW2, ...IMPACT_MARQUEE_ROW2];
-
   return (
     <>
       <Header isLightFromScroll={activeIdx > 0} />
 
-      {/* Right Floating 4-Dot Section Indicator (Desktop) */}
+      {/* Right Floating 3-Dot Section Indicator (Desktop) */}
       <nav className="sectionIndicator" aria-label="메인 섹션 이동">
         {SECTIONS.map((sec, idx) => (
           <button
@@ -195,7 +186,7 @@ export default function HomePage({ onOpenPrivacy }) {
           </div>
         </section>
 
-        {/* ================= SECTION 3: OUR SERVICE + DOTTED 3D GLOBE ================= */}
+        {/* ================= SECTION 3: OUR SERVICE + DOTTED 3D GLOBE WITH MS LOGO ================= */}
         <section id="section-service" className="snapSection serviceSection">
           <div className="serviceTop">
             <div className="sectionBlueTag">{MAIN_GOAL_DATA.eyebrow}</div>
@@ -226,47 +217,6 @@ export default function HomePage({ onOpenPrivacy }) {
 
             <div className="globeCanvasWrap">
               <DottedGlobe />
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SECTION 4: OUR IMPACT (DUAL COUNTER-SCROLLING MARQUEE) ================= */}
-        <section id="section-impact" className="snapSection impactSection">
-          <div className="sectionHeaderCenter" style={{ padding: '0 24px' }}>
-            <div className="sectionBlueTag">Our Impact</div>
-            <h2 className="sectionMainTitle">신뢰할 수 있는 인증과 첨단 분석 인프라</h2>
-            <p className="sectionSubDesc" style={{ marginBottom: '26px' }}>
-              국립환경과학원 정도관리 검증과 66종 최신 측정·분석장비, 29명의 환경 전문 기술진이 정확하고 신속한 시험분석을 보장합니다.
-            </p>
-            <div className="pillCtaRow">
-              <Link to="/rnd/equipment" className="btnBluePill">
-                <span>보유장비 및 인증 현황 보기</span>
-                <ArrowRight size={17} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="impactMarqueeOuter">
-            <div className="marqueeRow dirLeft">
-              <div className="marqueeTrack">
-                {row1Double.map((item, idx) => (
-                  <div key={`r1-${idx}`} className="impactCard">
-                    <span className="impactCardBadge">{item.badge}</span>
-                    <span className="impactCardLabel">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="marqueeRow dirRight">
-              <div className="marqueeTrack">
-                {row2Double.map((item, idx) => (
-                  <div key={`r2-${idx}`} className="impactCard">
-                    <span className="impactCardBadge font-en">{item.badge}</span>
-                    <span className="impactCardLabel">{item.label}</span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>

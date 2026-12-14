@@ -31,12 +31,21 @@ export function CeoPage({ onOpenPrivacy }) {
           <div className="ceoWatermark" aria-hidden="true">
             MSERI
           </div>
-          <p className="ceoQuoteText">
-            “기업과 함께하는 깨끗한 환경 구현 — 지속 가능성이라는 핵심 가치 아래 고객과 함께 성장하는 환경 파트너가 되겠습니다.”
-          </p>
-          <div className="ceoBadgeBox">
-            <div className="ceoBadgeRole">(주)미래세상환경연구소 대표이사</div>
-            <div className="ceoBadgeName">{COMPANY_INFO.ceo}</div>
+          <div className="ceoCapsuleLeft">
+            <p className="ceoQuoteText">
+              “기업과 함께하는 깨끗한 환경 구현 — 지속 가능성이라는 핵심 가치 아래 고객과 함께 성장하는 환경 파트너가 되겠습니다.”
+            </p>
+            <div className="ceoBadgeInline">
+              <span className="ceoBadgeRole">(주)미래세상환경연구소 대표이사</span>
+              <strong className="ceoBadgeName">{COMPANY_INFO.ceo}</strong>
+            </div>
+          </div>
+          <div className="ceoPortraitWrap">
+            <img
+              src="./images/ceo-photo.jpg"
+              alt="(주)미래세상환경연구소 대표이사 장수민"
+              className="ceoPortraitImg"
+            />
           </div>
         </div>
 

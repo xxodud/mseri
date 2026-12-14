@@ -389,7 +389,7 @@ export const RND_DATA = {
   ],
 };
 
-// 면허 및 인증서 7종 (기존 사이트 원문 100%)
+// 면허 및 인증서 7종 (기존 사이트 원문 100% + 원본 스캔 이미지 경로)
 export const CERTIFICATES = [
   {
     id: 1,
@@ -399,6 +399,7 @@ export const CERTIFICATES = [
     issuer: '남인천세무서장',
     date: '개업일 2020년 08월 31일 (발급 2021.03.25)',
     detail: '법인명 (주)미래세상환경연구소 · 대표자 장수민 · 인천광역시 남동구 은봉로 52, 1동 9층 907~909호',
+    image: './images/certs/cert-biz.jpg',
   },
   {
     id: 2,
@@ -408,6 +409,7 @@ export const CERTIFICATES = [
     issuer: '인천광역시장',
     date: '등록일 2021년 12월 15일',
     detail: '대기오염물질 65개 전 항목 및 특정대기유해물질 35개 전 항목 자가측정대행 공식 등록',
+    image: './images/certs/cert-air.png',
   },
   {
     id: 3,
@@ -417,6 +419,7 @@ export const CERTIFICATES = [
     issuer: '인천광역시장',
     date: '등록일 2021년 12월 15일',
     detail: '수질오염물질 61개 전 항목 및 특정수질유해물질 33개 전 항목 자가측정대행 공식 등록',
+    image: './images/certs/cert-water.png',
   },
   {
     id: 4,
@@ -426,15 +429,17 @@ export const CERTIFICATES = [
     issuer: '인천광역시장',
     date: '등록일 2021년 12월 15일',
     detail: '복합악취 및 지정악취물질 22개 전 항목 측정대행 공식 등록',
+    image: './images/certs/cert-odor.png',
   },
   {
     id: 5,
     category: '정도관리 검증',
     title: '정도관리검증서(대기)',
-    number: '국립환경과학원 적합',
+    number: '제2024-182호 (국립환경과학원 적합)',
     issuer: '환경부 · 국립환경과학원장',
     date: '유효기간 2024.01.01 ~ 2026.12.31',
     detail: '환경분야 시험·검사기관 대기 분야 정도관리 숙련도 및 현장평가 적합 검증 완료 (발급 2023.12.27)',
+    image: './images/certs/cert-qa-air.png',
   },
   {
     id: 6,
@@ -444,6 +449,7 @@ export const CERTIFICATES = [
     issuer: '환경부 · 국립환경과학원장',
     date: '유효기간 2024.01.01 ~ 2026.12.31',
     detail: '환경분야 시험·검사기관 수질 분야 정도관리 숙련도 및 현장평가 적합 검증 완료 (발급 2023.12.27)',
+    image: './images/certs/cert-qa-water.png',
   },
   {
     id: 7,
@@ -453,6 +459,7 @@ export const CERTIFICATES = [
     issuer: '환경부 · 국립환경과학원장',
     date: '유효기간 2024.01.01 ~ 2026.12.31',
     detail: '환경분야 시험·검사기관 악취 분야 정도관리 숙련도 및 현장평가 적합 검증 완료 (발급 2023.12.27)',
+    image: './images/certs/cert-qa-odor.png',
   },
 ];
 

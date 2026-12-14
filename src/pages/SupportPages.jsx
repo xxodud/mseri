@@ -102,15 +102,71 @@ export function ContactPage({ onOpenPrivacy }) {
     message: '',
     agree: false,
   });
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sendMode, setSendMode] = useState('email'); // 'email' | 'mailto'
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const buildMailtoHref = () => {
+    const subject = `[홈페이지 견적·상담문의] ${form.company} (${form.field})`;
+    const body = [
+      `업체명/기관명: ${form.company}`,
+      `담당자 성함: ${form.name}`,
+      `연락처: ${form.phone}`,
+      `이메일: ${form.email}`,
+      `문의 분야: ${form.field}`,
+      '',
+      '[문의 내용]',
+      form.message,
+    ].join('\n');
+    return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
     if (!form.agree) {
-      alert('개인정보 수집 및 이용에 동의해 주세요.');
+      setErrorMsg('개인정보 수집 및 이용에 동의해 주세요.');
       return;
     }
-    setSubmitted(true);
+
+    setSending(true);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `[홈페이지 견적·상담문의] ${form.company} - ${form.field}`,
+          _replyto: form.email,
+          _template: 'table',
+          _captcha: 'false',
+          업체명: form.company,
+          담당자성함: form.name,
+          연락처: form.phone,
+          이메일: form.email,
+          문의분야: form.field,
+          문의내용: form.message,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && (result.success === 'true' || result.success === true || response.status === 200)) {
+        setSendMode('email');
+        setSubmitted(true);
+      } else {
+        throw new Error(result.message || '이메일 전송 서버 응답 오류');
+      }
+    } catch {
+      // 네트워크/보안정책 등으로 API 전송이 차단된 경우 기본 메일 앱으로 즉시 연동
+      window.location.href = buildMailtoHref();
+      setSendMode('mailto');
+      setSubmitted(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -133,10 +189,13 @@ export function ContactPage({ onOpenPrivacy }) {
         <div className="emailBannerStrip">
           <div>
             <div style={{ fontSize: '14px', color: '#6e6e73', marginBottom: '4px' }}>
-              이메일 및 전화 직접 상담문의
+              이메일 및 전화 직접 상담문의 (접수 시 자동 이메일 발송)
             </div>
             <div style={{ fontSize: '20px', fontWeight: 700, color: '#1d1d1f' }}>
-              <span style={{ color: '#0071e3' }}>{COMPANY_INFO.email}</span> · TEL {COMPANY_INFO.tel}
+              <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: '#0071e3' }}>
+                {COMPANY_INFO.email}
+              </a>{' '}
+              · TEL {COMPANY_INFO.tel}
             </div>
           </div>
           <div style={{ fontSize: '14.5px', color: '#424245' }}>
@@ -173,38 +232,64 @@ export function ContactPage({ onOpenPrivacy }) {
           >
             <CheckCircle2 size={46} color="#0071e3" style={{ margin: '0 auto 16px' }} />
             <h3 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '10px' }}>
-              견적 및 상담문의가 정상적으로 접수되었습니다.
+              {sendMode === 'email'
+                ? `${COMPANY_INFO.email} 로 견적·상담문의가 발송되었습니다.`
+                : '메일 작성 창으로 문의 내용이 연결되었습니다.'}
             </h3>
-            <p style={{ color: '#424245', marginBottom: '26px', lineHeight: 1.7 }}>
-              담당자 확인 후 영업시간 기준 신속히 연락드리겠습니다.
+            <p style={{ color: '#424245', marginBottom: '26px', lineHeight: 1.75 }}>
+              담당자 확인 후 영업시간 기준 신속히 회신드리겠습니다.
               <br />
               긴급 문의는 대표번호 <strong>{COMPANY_INFO.tel}</strong> 또는{' '}
-              <strong>{COMPANY_INFO.email}</strong>로 연락 부탁드립니다.
+              <a href={buildMailtoHref()} style={{ color: '#0071e3', fontWeight: 700 }}>
+                {COMPANY_INFO.email}
+              </a>
+              로 직접 연락 부탁드립니다.
             </p>
-            <button
-              type="button"
-              className="btnBluePill"
-              onClick={() => {
-                setSubmitted(false);
-                setForm({
-                  company: '',
-                  name: '',
-                  phone: '',
-                  email: '',
-                  field: '측정대행 (대기·수질·악취)',
-                  message: '',
-                  agree: false,
-                });
-              }}
-            >
-              추가 문의 작성하기
-            </button>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btnBluePill"
+                onClick={() => {
+                  setSubmitted(false);
+                  setForm({
+                    company: '',
+                    name: '',
+                    phone: '',
+                    email: '',
+                    field: '측정대행 (대기·수질·악취)',
+                    message: '',
+                    agree: false,
+                  });
+                }}
+              >
+                추가 문의 작성하기
+              </button>
+              <a href={buildMailtoHref()} className="btnWhitePill">
+                메일 앱으로 직접 보내기
+              </a>
+            </div>
           </div>
         ) : (
           <form className="inquiryForm" onSubmit={handleSubmit}>
             <div style={{ fontSize: '14px', color: '#6e6e73' }}>
-              <span className="reqStar">*</span> 은 필수 입력사항입니다.
+              <span className="reqStar">*</span> 은 필수 입력사항입니다. 접수 시{' '}
+              <strong style={{ color: '#0071e3' }}>{COMPANY_INFO.email}</strong> 으로 자동 발송됩니다.
             </div>
+
+            {errorMsg && (
+              <div
+                style={{
+                  padding: '14px 18px',
+                  borderRadius: '12px',
+                  background: '#fff1f2',
+                  color: '#be123c',
+                  fontSize: '14.5px',
+                  fontWeight: 600,
+                }}
+              >
+                {errorMsg}
+              </div>
+            )}
 
             <div className="formRow2">
               <div className="fieldGroup">
@@ -327,8 +412,13 @@ export function ContactPage({ onOpenPrivacy }) {
             </div>
 
             <div>
-              <button type="submit" className="btnBluePill" style={{ padding: '17px 42px' }}>
-                <span>견적 및 상담 문의 접수하기</span>
+              <button
+                type="submit"
+                className="btnBluePill"
+                disabled={sending}
+                style={{ padding: '17px 42px', opacity: sending ? 0.7 : 1 }}
+              >
+                <span>{sending ? '이메일 발송 중...' : '견적 및 상담 문의 접수하기'}</span>
                 <ArrowRight size={18} />
               </button>
             </div>

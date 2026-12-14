@@ -132,13 +132,12 @@ def draw_site_header(slide, y=0.34, active_menu="", dark=False):
 
     add_rect(slide, 0, y, 13.333, 0.56, fill_color=bg, border_color=border, border_pt=0.75)
 
-    # MS Logo mark + Title
-    add_rect(slide, 0.55, y + 0.11, 0.34, 0.34, fill_color=C_BLUE_SOFT if not dark else C_BLUE_DARK,
-             border_color=C_BLUE if not dark else C_MINT, border_pt=1.0, rounded=True)
-    add_text(slide, 0.55, y + 0.11, 0.34, 0.34, "MS", size_pt=8.5, bold=True,
-             color=C_BLUE_DARK if not dark else C_WHITE, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, line_space_pt=0)
-    add_text(slide, 0.96, y + 0.08, 2.3, 0.22, "(주)미래세상환경연구소", size_pt=9.5, bold=True, color=fg, line_space_pt=0)
-    add_text(slide, 0.96, y + 0.30, 2.5, 0.18, "MS ENVIRONMENT RESEARCH INSTITUTE", size_pt=6.0, color=sub_fg, line_space_pt=0)
+    # Company Logo Image (첨부된 로고 이미지 반영)
+    if dark:
+        add_rect(slide, 0.50, y + 0.08, 1.98, 0.40, fill_color=C_WHITE, rounded=True)
+        add_pic_safe(slide, "company-logo.png", 0.58, y + 0.11, 1.82, 0.34)
+    else:
+        add_pic_safe(slide, "company-logo.png", 0.55, y + 0.10, 1.88, 0.36)
 
     # 4 Top Menus
     menus = ["회사소개", "사업분야", "기술연구", "고객지원"]
@@ -174,14 +173,18 @@ def draw_subpage_hero(slide, depth1, page_title, banner_img, y=0.90):
 
 
 def draw_site_footer(slide, y=6.58):
-    """공통 다크 푸터 (#1D1D1F) + Family Site 버튼"""
+    """공통 다크 푸터 (#1D1D1F) + 첨부 로고 + Family Site 버튼"""
     h = 7.5 - y
     add_rect(slide, 0, y, 13.333, h, fill_color=C_FOOTER)
-    add_text(slide, 0.55, y + 0.08, 3.4, 0.24, "(주)미래세상환경연구소", size_pt=10, bold=True, color=C_WHITE)
-    add_text(slide, 0.55, y + 0.33, 8.6, 0.24,
-             "주소: 인천광역시 남동구 은봉로 52 1동 907호~909호(논현동, NIC지식산업센터)  |  TEL: 032-818-2300  |  FAX: 032-818-2400  |  E-mail: mseri@mseri.co.kr",
+    add_rect(slide, 0.52, y + 0.06, 1.54, 0.30, fill_color=C_WHITE, rounded=True)
+    add_pic_safe(slide, "company-logo.png", 0.58, y + 0.08, 1.42, 0.26)
+    add_text(slide, 2.20, y + 0.10, 8.0, 0.24,
+             "주소: 인천광역시 남동구 은봉로 52 1동 907호~909호(논현동, NIC지식산업센터)",
+             size_pt=7.5, color=RGBColor(0xE5, 0xE7, 0xEB))
+    add_text(slide, 0.55, y + 0.40, 8.6, 0.22,
+             "TEL: 032-818-2300  |  FAX: 032-818-2400  |  E-mail: mseri@mseri.co.kr",
              size_pt=7.5, color=RGBColor(0xD1, 0xD5, 0xDB))
-    add_text(slide, 0.55, y + 0.62, 8.8, 0.22,
+    add_text(slide, 0.55, y + 0.64, 8.8, 0.22,
              "개인정보처리방침   |   © 2026. (주)미래세상환경연구소 (MS ENVIRONMENT RESEARCH INSTITUTE Co.,LTD). All Rights Reserved.",
              size_pt=7.0, color=RGBColor(0x86, 0x86, 0x8B))
     add_pill(slide, 10.45, y + 0.24, 1.85, 0.36, "Family Site   ▴", fill_color=C_FOOTER, text_color=C_WHITE,
@@ -295,7 +298,7 @@ def build_ppt():
     add_rect(s, 9.55, 5.18, 3.23, 1.80, fill_color=C_WHITE, border_color=C_BLUE, border_pt=1.0, rounded=True)
     add_text(s, 9.72, 5.30, 2.90, 0.28, "타이포그래피 & 인터랙션 규칙", size_pt=10, bold=True, color=C_BLUE)
     add_text(s, 9.72, 5.64, 2.90, 1.25,
-             "• 국문: Pretendard Variable (400~700)\n• 영문: Albert Sans (500~800)\n• 메인: 4섹션 풀스크린 스크롤 스냅\n• 헤더: 호버 4단 메가메뉴 + 전체 사이트맵\n• 서브: 홈+2단 필(Pill) 드롭다운 LNB",
+             "• 국문: Pretendard Variable (400~700)\n• 영문: Albert Sans (500~800)\n• 메인: 3섹션 풀스크린 스크롤 스냅 (Our Impact 제외)\n• 헤더/푸터: 첨부 공식 로고 이미지 적용\n• 서브: 홈+2단 필(Pill) LNB / 인증서 팝업",
              size_pt=8.3, color=C_STEEL, line_space_pt=3)
 
     # =========================================================================
@@ -316,10 +319,10 @@ def build_ppt():
     add_pill(s, 3.15, 4.72, 2.15, 0.48, "주력 사업분야 보기", fill_color=RGBColor(0x16, 0x2B, 0x45), text_color=C_WHITE,
              border_color=RGBColor(0x94, 0xA3, 0xB8), size_pt=9.5, bold=False)
 
-    # Right 4-Dot Section Indicator
+    # Right 3-Dot Section Indicator
     add_pill(s, 11.45, 3.10, 1.45, 0.34, "Our Mission  ○", fill_color=C_BLUE, text_color=C_WHITE, size_pt=8)
-    for idx in range(3):
-        add_pill(s, 12.66, 3.58 + idx * 0.26, 0.16, 0.16, "", fill_color=C_WHITE, border_color=C_BLUE, size_pt=6)
+    for idx in range(2):
+        add_pill(s, 12.66, 3.58 + idx * 0.28, 0.16, 0.16, "", fill_color=C_WHITE, border_color=C_BLUE, size_pt=6)
 
     # Scroll Down indicator
     add_pill(s, 5.95, 5.98, 1.45, 0.36, "SCROLL DOWN ↓", fill_color=C_DARK_HERO, text_color=C_WHITE,
@@ -383,46 +386,49 @@ def build_ppt():
              size_pt=8.5, color=C_STEEL, line_space_pt=3)
 
     # =========================================================================
-    # SLIDE 5: 메인화면 ③ — OUR SERVICE · OUR IMPACT · FOOTER
+    # SLIDE 5: 메인화면 ③ — OUR SERVICE (MS 3D 지구본) · FOOTER (Our Impact 제거 반영)
     # =========================================================================
     s = prs.slides.add_slide(blank)
-    add_slide_meta_bar(s, "MAIN-03", "메인화면 ③ — Our Service · Our Impact · 푸터", "/#section-service, #section-impact", 5, TOTAL)
+    add_slide_meta_bar(s, "MAIN-03", "메인화면 ③ — Our Service (MS 로고 3D 지구본) · 푸터", "/#section-service", 5, TOTAL)
     draw_site_header(s, y=0.34, active_menu="", dark=False)
 
-    # Upper Half: Section 3 (Our Service + Globe)
-    add_rect(s, 0.55, 1.05, 12.23, 2.68, fill_color=C_BLUE_SOFT, border_color=C_BLUE_LINE, rounded=True)
-    add_text(s, 0.85, 1.15, 7.6, 0.24, "< The First Goal >  |  SECTION 03 · OUR SERVICE", size_pt=9, bold=True, color=C_BLUE)
-    add_text(s, 0.85, 1.40, 7.6, 0.42, "환경오염물질 자가측정대행업", size_pt=18, bold=True, color=C_INK)
-    add_text(s, 0.85, 1.84, 7.75, 1.15,
+    # Full-stage Section 3 (Our Service + MS Centered Dotted Globe)
+    add_rect(s, 0.55, 1.05, 12.23, 5.36, fill_color=C_BLUE_SOFT, border_color=C_BLUE_LINE, rounded=True)
+    add_text(s, 0.85, 1.20, 11.6, 0.24, "< The First Goal >  |  SECTION 03 · OUR SERVICE", size_pt=9.5, bold=True, color=C_BLUE, align=PP_ALIGN.CENTER)
+    add_text(s, 0.85, 1.46, 11.6, 0.44, "환경오염물질 자가측정대행업", size_pt=20, bold=True, color=C_INK, align=PP_ALIGN.CENTER)
+    add_text(s, 1.65, 1.94, 10.0, 0.92,
              "2021년 12월 15일 환경오염물질 자가측정대행업을 정식으로 허가 받은 자가측정대행 전문업체(등록번호: 제61호, 62호, 63호)입니다. 대기, 수질, 악취 등 환경오염물질 분석업을 위하여 GC, GC/MS, HPLC, IC, ICP, AA, TOC, UV 등 고가의 최신식 환경오염 측정기기들과 최고의 기술진으로 배출업체에서 요구하는 대기, 수질, 악취의 모든 오염물질을 보다 저렴한 비용으로 정확하게 분석하여 최적의 서비스를 제공할 것이니, 많은 성원부탁드립니다.",
-             size_pt=8.6, color=C_STEEL, line_space_pt=2.5)
-    add_pill(s, 0.85, 3.12, 2.05, 0.40, "사업분야 자세히 보기 →", fill_color=C_BLUE, text_color=C_WHITE, size_pt=8.5)
-    add_pill(s, 3.05, 3.12, 1.85, 0.40, "견적 및 상담문의 →", fill_color=C_WHITE, text_color=C_INK, border_color=C_LINE, size_pt=8.5)
+             size_pt=8.8, color=C_STEEL, align=PP_ALIGN.CENTER, line_space_pt=2.5)
+    add_pill(s, 4.65, 2.94, 2.05, 0.40, "사업분야 자세히 보기 →", fill_color=C_BLUE, text_color=C_WHITE, size_pt=8.5)
+    add_pill(s, 6.85, 2.94, 1.85, 0.40, "견적 및 상담문의 →", fill_color=C_WHITE, text_color=C_INK, border_color=C_LINE, size_pt=8.5)
 
-    # Globe visual box on right
-    add_rect(s, 8.95, 1.24, 3.55, 2.28, fill_color=C_WHITE, border_color=C_BLUE_LINE, rounded=True)
-    add_text(s, 9.10, 1.45, 3.25, 0.35, "3D Dotted Globe Canvas", size_pt=11, bold=True, color=C_BLUE, align=PP_ALIGN.CENTER)
-    add_text(s, 9.10, 1.86, 3.25, 1.45,
-             "• Fibonacci 420개 3D 회전 도트 지구본\n• 배경 초대형 영문 워터마크 마키\n  (MS ENVIRONMENT RESEARCH INSTITUTE)\n• 실시간 HTML5 Canvas 60fps 렌더링",
-             size_pt=8.2, color=C_MUTED, line_space_pt=3)
+    # 3D Dotted Globe with Centered MS Logo Showcase
+    add_rect(s, 1.05, 3.54, 11.23, 2.66, fill_color=C_WHITE, border_color=C_BLUE_LINE, rounded=True)
+    add_text(s, 1.25, 4.50, 10.8, 0.80, "MS ENVIRONMENT RESEARCH INSTITUTE", size_pt=34, bold=True,
+             color=RGBColor(0xE8, 0xEE, 0xF7), align=PP_ALIGN.CENTER)
+    # Circular Globe Center Visual
+    globe_circle = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(5.36), Inches(3.68), Inches(2.60), Inches(2.38))
+    globe_circle.fill.solid()
+    globe_circle.fill.fore_color.rgb = C_BLUE_SOFT
+    globe_circle.line.color.rgb = C_BLUE
+    globe_circle.line.width = Pt(1.2)
+    add_text(s, 5.56, 4.22, 2.20, 0.85, "MS", size_pt=34, bold=True, color=C_BLUE_DARK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_text(s, 5.56, 5.02, 2.20, 0.30, "MSERI", size_pt=9, bold=True, color=C_BLUE, align=PP_ALIGN.CENTER)
 
-    # Lower Half: Section 4 (Our Impact Dual Marquee)
-    add_rect(s, 0.55, 3.92, 12.23, 2.48, fill_color=C_WHITE, border_color=C_LINE, rounded=True)
-    add_text(s, 0.85, 4.02, 7.5, 0.24, "SECTION 04 · OUR IMPACT  |  신뢰할 수 있는 인증과 첨단 분석 인프라", size_pt=9.5, bold=True, color=C_BLUE)
-    add_pill(s, 10.15, 4.00, 2.35, 0.34, "보유장비 및 인증 현황 보기 →", fill_color=C_BLUE, text_color=C_WHITE, size_pt=8)
+    add_text(s, 1.30, 3.72, 3.8, 2.2,
+             "[인터랙션 정의 — 3D 도트 지구본 & MS 로고]\n"
+             "• 440개 3D 피보나치 도트가 회전하는 구체 중심에\n  그라데이션 'MS / MSERI' 심볼이 자연스럽게 부유\n"
+             "• 후면·전면 도트가 MS 로고 앞뒤로 교차 회전\n"
+             "• 기존 Our Impact 섹션 제거 후 바로 푸터 연결",
+             size_pt=8.3, color=C_STEEL, line_space_pt=3)
 
-    r1 = [("등록 제61호", "대기측정대행업"), ("등록 제62호", "수질측정대행업"), ("등록 제63호", "악취측정대행업"),
-          ("국립환경과학원", "정도관리검증서(대기·수질·악취)"), ("전 항목 분석", "대기65 · 수질61 · 악취22")]
-    r2 = [("PerkinElmer", "GC/MS (Clarus 690)"), ("PerkinElmer", "HPLC (Flexar)"), ("PerkinElmer", "ICP (Avio 220)"),
-          ("Agilent", "AAS (280FS AA)"), ("Thermo / SHIMADZU", "IC · TOC · UV-1900i")]
-    for row_idx, row_data in enumerate([r1, r2]):
-        ry = 4.50 + row_idx * 0.90
-        rx = 0.85
-        for b, lbl in row_data:
-            add_rect(s, rx, ry, 2.22, 0.74, fill_color=C_CLOUD, border_color=C_LINE, rounded=True)
-            add_text(s, rx + 0.08, ry + 0.10, 2.06, 0.22, b, size_pt=7.5, bold=True, color=C_BLUE, align=PP_ALIGN.CENTER)
-            add_text(s, rx + 0.08, ry + 0.34, 2.06, 0.30, lbl, size_pt=8.5, bold=True, color=C_INK, align=PP_ALIGN.CENTER)
-            rx += 2.36
+    add_text(s, 8.35, 3.72, 3.7, 2.2,
+             "[메인 스크롤 구성 (총 3섹션 + 푸터)]\n"
+             "• 01. Our Mission (백그라운드 영상 히어로)\n"
+             "• 02. Business (3대 주력사업 가로 아코디언)\n"
+             "• 03. Our Service (The First Goal + MS 지구본)\n"
+             "• Footer (첨부 로고 · 연락처 · Family Site)",
+             size_pt=8.3, color=C_STEEL, line_space_pt=3)
 
     draw_site_footer(s, y=6.58)
 
@@ -437,28 +443,29 @@ def build_ppt():
     add_text(s, 0.55, 2.94, 4.0, 0.22, "CEO Greeting", size_pt=9, bold=True, color=C_BLUE)
     add_text(s, 0.55, 3.16, 12.2, 0.38, "지속 가능한 발전과 깨끗한 환경을 향한 약속", size_pt=16, bold=True, color=C_INK)
 
-    # Capsule Quote Banner
-    add_rect(s, 0.55, 3.60, 12.23, 0.72, fill_color=C_CLOUD, border_color=C_LINE, rounded=True)
-    add_text(s, 0.80, 3.74, 8.8, 0.44, "“기업과 함께하는 깨끗한 환경 구현 — 지속 가능성이라는 핵심 가치 아래 고객과 함께 성장하는 환경 파트너가 되겠습니다.”",
-             size_pt=10, bold=True, color=C_INK, valign=MSO_ANCHOR.MIDDLE)
-    add_rect(s, 9.85, 3.69, 2.70, 0.54, fill_color=C_WHITE, border_color=C_BLUE_LINE, rounded=True)
-    add_text(s, 9.95, 3.73, 2.50, 0.46, "(주)미래세상환경연구소\n대표이사 장수민", size_pt=8.5, bold=True, color=C_BLUE,
-             align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, line_space_pt=1)
+    # Capsule Quote Banner + Real CEO Portrait Photo
+    add_rect(s, 0.55, 3.56, 12.23, 1.06, fill_color=C_CLOUD, border_color=C_LINE, rounded=True)
+    add_text(s, 0.80, 3.64, 9.5, 0.48, "“기업과 함께하는 깨끗한 환경 구현 — 지속 가능성이라는 핵심 가치 아래 고객과 함께 성장하는 환경 파트너가 되겠습니다.”",
+             size_pt=9.8, bold=True, color=C_INK, valign=MSO_ANCHOR.MIDDLE)
+    add_pill(s, 0.80, 4.18, 3.55, 0.32, "(주)미래세상환경연구소 대표이사 장수민", fill_color=C_WHITE, text_color=C_BLUE,
+             border_color=C_BLUE_LINE, size_pt=8.5)
+    add_rect(s, 11.42, 3.60, 0.82, 0.98, fill_color=C_WHITE, border_color=C_BLUE_LINE, rounded=True)
+    add_pic_safe(s, "ceo-photo.jpg", 11.46, 3.63, 0.74, 0.92)
 
     # Verbatim 2-column greeting text
     left_txt = (
-        "안녕하십니까? 환경과 미래를 생각하는 (주)미래세상환경연구소 대표이사 장수민입니다.\n\n"
-        "저희 (주)미래세상환경연구소는 지속 가능한 발전과 깨끗한 환경을 목표로, 혁신적인 기술과 서비스를 통해 지구와 인간이 조화롭게 공존할 수 있는 세상을 만들어가고자 합니다. 오늘날 우리는 기후 변화와 환경오염이라는 도전에 직면해 있습니다. 이에 저희는 단순히 문제를 해결하는 것을 넘어, 새로운 가능성을 제시하는 기업이 되고자 합니다.\n\n"
+        "안녕하십니까? 환경과 미래를 생각하는 (주)미래세상환경연구소 대표이사 장수민입니다.\n"
+        "저희 (주)미래세상환경연구소는 지속 가능한 발전과 깨끗한 환경을 목표로, 혁신적인 기술과 서비스를 통해 지구와 인간이 조화롭게 공존할 수 있는 세상을 만들어가고자 합니다. 오늘날 우리는 기후 변화와 환경오염이라는 도전에 직면해 있습니다. 이에 저희는 단순히 문제를 해결하는 것을 넘어, 새로운 가능성을 제시하는 기업이 되고자 합니다.\n"
         "(주)미래세상환경연구소는 설립 이래, 고객과 사회의 신뢰를 바탕으로 친환경적인 솔루션을 제공하며, 환경 보호와 경제적 가치를 동시에 실현하는 데 앞장서 왔습니다. 저희의 모든 사업은 \"지속 가능성\"이라는 핵심 가치를 중심으로 이루어지며, 이는 우리가 내리는 모든 결정과 행동의 기반이 되고 있습니다."
     )
     right_txt = (
-        "저희는 기술력과 전문성을 바탕으로 환경 개선을 위한 다양한 분야에서 솔루션을 제안하고 있으며, 더 나아가 고객 여러분과 함께 더 나은 미래를 만들어가고자 합니다. 이를 위해 항상 열린 마음으로 고객의 의견에 귀 기울이고, 혁신적인 변화를 두려워하지 않겠습니다.\n\n"
-        "앞으로도 (주)미래세상환경연구소는 지속 가능한 지구를 위해 끊임없이 노력하며, 고객 여러분과 함께 성장하는 파트너가 되겠습니다.\n\n"
+        "저희는 기술력과 전문성을 바탕으로 환경 개선을 위한 다양한 분야에서 솔루션을 제안하고 있으며, 더 나아가 고객 여러분과 함께 더 나은 미래를 만들어가고자 합니다. 이를 위해 항상 열린 마음으로 고객의 의견에 귀 기울이고, 혁신적인 변화를 두려워하지 않겠습니다.\n"
+        "앞으로도 (주)미래세상환경연구소는 지속 가능한 지구를 위해 끊임없이 노력하며, 고객 여러분과 함께 성장하는 파트너가 되겠습니다.\n"
         "여러분의 지속적인 관심과 성원을 부탁드립니다. 감사합니다.\n\n"
         "— (주)미래세상환경연구소 대표이사 장수민"
     )
-    add_text(s, 0.55, 4.46, 5.95, 2.02, left_txt, size_pt=8.2, color=C_STEEL, line_space_pt=2)
-    add_text(s, 6.80, 4.46, 5.98, 2.02, right_txt, size_pt=8.2, color=C_STEEL, line_space_pt=2)
+    add_text(s, 0.55, 4.70, 5.95, 1.82, left_txt, size_pt=8.0, color=C_STEEL, line_space_pt=1.8)
+    add_text(s, 6.80, 4.70, 5.98, 1.82, right_txt, size_pt=8.0, color=C_STEEL, line_space_pt=1.8)
     draw_site_footer(s, y=6.58)
 
     # =========================================================================
@@ -748,23 +755,30 @@ def build_ppt():
     add_slide_meta_bar(s, "SUB-10", "기술연구 — 면허 및 인증서 · 보유장비(66종)", "#/rnd/certificates, #/rnd/equipment", 15, TOTAL)
     draw_site_header(s, y=0.34, active_menu="기술연구")
 
-    # Left: 7 Certificates
-    add_text(s, 0.55, 1.04, 5.2, 0.32, "면허 및 인증서 (공식 7종)", size_pt=13, bold=True, color=C_INK)
+    # Left: 7 Certificates + Layer Popup Spec
+    add_text(s, 0.55, 1.00, 5.2, 0.30, "면허 및 인증서 7종 (카드 클릭 시 원본 레이어 팝업)", size_pt=12, bold=True, color=C_INK)
     certs = [
-        ("사업자 등록증", "472-87-01767 · 대표자 장수민 (개업 2020.08.31)"),
-        ("대기측정대행업등록증", "인천광역시 제 61 호 (등록 2021.12.15)"),
-        ("수질측정대행업등록증", "인천광역시 제 62 호 (등록 2021.12.15)"),
-        ("악취측정대행업등록증", "인천광역시 제 63 호 · 복합악취 (등록 2021.12.15)"),
-        ("정도관리검증서 (대기)", "환경부 국립환경과학원장 (2024.01.01 ~ 2026.12.31)"),
-        ("정도관리검증서 (수질)", "환경부 국립환경과학원장 (2024.01.01 ~ 2026.12.31)"),
-        ("정도관리검증서 (악취)", "환경부 국립환경과학원장 (2024.01.01 ~ 2026.12.31)"),
+        ("사업자 등록증", "472-87-01767 · 대표자 장수민 (개업 2020.08.31)", "certs/cert-biz.jpg"),
+        ("대기측정대행업등록증", "인천광역시 제 61 호 (등록 2021.12.15)", "certs/cert-air.png"),
+        ("수질측정대행업등록증", "인천광역시 제 62 호 (등록 2021.12.15)", "certs/cert-water.png"),
+        ("악취측정대행업등록증", "인천광역시 제 63 호 · 복합악취 (등록 2021.12.15)", "certs/cert-odor.png"),
+        ("정도관리검증서 (대기)", "환경부 국립환경과학원장 (2024.01.01 ~ 2026.12.31)", "certs/cert-qa-air.png"),
+        ("정도관리검증서 (수질)", "환경부 국립환경과학원장 (2024.01.01 ~ 2026.12.31)", "certs/cert-qa-water.png"),
+        ("정도관리검증서 (악취)", "환경부 국립환경과학원장 (2024.01.01 ~ 2026.12.31)", "certs/cert-qa-odor.png"),
     ]
-    cy = 1.44
-    for title, info in certs:
-        add_rect(s, 0.55, cy, 4.95, 0.65, fill_color=C_BLUE_SOFT, border_color=C_BLUE_LINE, rounded=True)
-        add_text(s, 0.72, cy + 0.06, 4.65, 0.24, title, size_pt=9, bold=True, color=C_BLUE)
-        add_text(s, 0.72, cy + 0.32, 4.65, 0.24, info, size_pt=7.8, color=C_STEEL)
-        cy += 0.72
+    cy = 1.34
+    for title, info, cimg in certs:
+        add_rect(s, 0.55, cy, 4.95, 0.58, fill_color=C_BLUE_SOFT, border_color=C_BLUE_LINE, rounded=True)
+        add_pic_safe(s, cimg, 0.63, cy + 0.05, 0.36, 0.48)
+        add_text(s, 1.08, cy + 0.05, 3.65, 0.22, title, size_pt=8.5, bold=True, color=C_BLUE)
+        add_text(s, 1.08, cy + 0.28, 3.65, 0.22, info, size_pt=7.3, color=C_STEEL)
+        add_pill(s, 4.72, cy + 0.16, 0.70, 0.25, "팝업🔍", fill_color=C_WHITE, text_color=C_BLUE, border_color=C_BLUE_LINE, size_pt=7)
+        cy += 0.63
+
+    add_rect(s, 0.55, 5.78, 4.95, 0.66, fill_color=C_CLOUD, border_color=C_LINE, rounded=True)
+    add_text(s, 0.68, 5.83, 4.70, 0.56,
+             "[레이어 팝업 기능] 카드 클릭 시 원본 스캔 이미지 모달 오픈\n• 좌/우 화살표(←/→) 7종 연속 탐색 · ESC 닫기 · 새 창 원본 열기 지원",
+             size_pt=7.5, color=C_STEEL, line_space_pt=2)
 
     # Right: Native Editable Equipment Table (Representative rows from 66 total)
     add_text(s, 5.75, 1.04, 7.0, 0.32, "보유장비 현황 (분석장비 49종 · 측정장비 17종, 탭+검색 지원)", size_pt=13, bold=True, color=C_INK)
@@ -835,7 +849,7 @@ def build_ppt():
 
     # Right: Editable Inquiry Form Wireframe
     add_rect(s, 6.22, 2.96, 6.56, 3.46, fill_color=C_WHITE, border_color=C_LINE, rounded=True)
-    add_text(s, 6.48, 3.06, 6.0, 0.26, "온라인 견적 및 상담문의 폼 (/support/contact)  * 필수 입력", size_pt=10, bold=True, color=C_BLUE)
+    add_text(s, 6.48, 3.04, 6.1, 0.26, "온라인 견적·상담문의 (/support/contact) → 접수 시 mseri@mseri.co.kr 이메일 자동 발송", size_pt=9.2, bold=True, color=C_BLUE)
 
     fields = [
         (6.48, 3.42, 2.95, "업체명 / 기관명 *"),
@@ -859,8 +873,13 @@ def build_ppt():
     add_pill(s, 10.15, 5.86, 2.38, 0.42, "견적 및 상담 문의 접수하기 →", fill_color=C_BLUE, text_color=C_WHITE, size_pt=8.5)
     draw_site_footer(s, y=6.58)
 
-    prs.save(OUT_PPTX)
-    print(f"SAVED PPTX: {OUT_PPTX} ({os.path.getsize(OUT_PPTX) / 1024:.1f} KB, {len(prs.slides)} slides)")
+    try:
+        prs.save(OUT_PPTX)
+        saved_path = OUT_PPTX
+    except PermissionError:
+        saved_path = OUT_PPTX.replace(".pptx", "_v2.pptx")
+        prs.save(saved_path)
+    print(f"SAVED PPTX: {saved_path} ({os.path.getsize(saved_path) / 1024:.1f} KB, {len(prs.slides)} slides)")
 
 
 if __name__ == "__main__":

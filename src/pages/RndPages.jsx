@@ -1,5 +1,16 @@
-import React, { useState } from 'react';
-import { Leaf, Lightbulb, ShieldCheck, Search, FileCheck2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  Leaf,
+  Lightbulb,
+  ShieldCheck,
+  Search,
+  FileCheck2,
+  ZoomIn,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+} from 'lucide-react';
 import SubPageLayout from '../components/SubPageLayout';
 import {
   RND_DATA,
@@ -88,6 +99,25 @@ export function LabPage({ onOpenPrivacy }) {
 }
 
 export function CertificatesPage({ onOpenPrivacy }) {
+  const [selectedIdx, setSelectedIdx] = useState(null);
+
+  useEffect(() => {
+    if (selectedIdx === null) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedIdx(null);
+      if (e.key === 'ArrowRight') {
+        setSelectedIdx((prev) => (prev + 1) % CERTIFICATES.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        setSelectedIdx((prev) => (prev - 1 + CERTIFICATES.length) % CERTIFICATES.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedIdx]);
+
+  const activeCert = selectedIdx !== null ? CERTIFICATES[selectedIdx] : null;
+
   return (
     <SubPageLayout
       depth1Id="rnd"
@@ -103,19 +133,34 @@ export function CertificatesPage({ onOpenPrivacy }) {
         </h2>
         <p className="subLead">
           인천광역시 대기·수질·악취 측정대행업 공식 등록 및 환경부 국립환경과학원 전 분야 정도관리 적합 검증을 보유한 신뢰할 수 있는 전문기관입니다.
+          각 카드를 클릭하시면 등록증·검증서 원본 이미지를 크게 확인하실 수 있습니다.
         </p>
 
         <div className="certGrid">
-          {CERTIFICATES.map((cert) => (
-            <div key={cert.id} className="certCard">
+          {CERTIFICATES.map((cert, idx) => (
+            <button
+              key={cert.id}
+              type="button"
+              className="certCard certCardInteractive"
+              onClick={() => setSelectedIdx(idx)}
+              aria-label={`${cert.title} 원본 이미지 레이어 팝업 열기`}
+            >
               <div>
+                <div className="certThumbWrap">
+                  <img src={cert.image} alt={cert.title} className="certThumbImg" loading="lazy" />
+                  <span className="certZoomOverlay">
+                    <ZoomIn size={18} />
+                    <span>원본 크게 보기</span>
+                  </span>
+                </div>
+
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="certCatPill">{cert.category}</span>
-                  <FileCheck2 size={22} color="#0071e3" />
+                  <FileCheck2 size={20} color="#0071e3" />
                 </div>
                 <h3 className="certTitle">{cert.title}</h3>
                 <div className="certNum">{cert.number}</div>
-                <p style={{ fontSize: '14.5px', color: '#424245', lineHeight: 1.65, marginBottom: '16px' }}>
+                <p style={{ fontSize: '14.5px', color: '#424245', lineHeight: 1.65, marginBottom: '14px' }}>
                   {cert.detail}
                 </p>
               </div>
@@ -123,10 +168,95 @@ export function CertificatesPage({ onOpenPrivacy }) {
                 <div>발급기관 : {cert.issuer}</div>
                 <div>{cert.date}</div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
+
+      {/* Certificate Image Lightbox Layer Popup */}
+      {activeCert && (
+        <div
+          className="certModalBackdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeCert.title} 원본 보기`}
+          onClick={() => setSelectedIdx(null)}
+        >
+          <div className="certModalPanel" onClick={(e) => e.stopPropagation()}>
+            <div className="certModalHeader">
+              <div>
+                <span className="certCatPill" style={{ marginBottom: '6px' }}>
+                  {activeCert.category}
+                </span>
+                <h3 className="certModalTitle">
+                  {activeCert.title}{' '}
+                  <span style={{ color: '#0071e3', fontSize: '16px', fontWeight: 700 }}>
+                    ({activeCert.number})
+                  </span>
+                </h3>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <a
+                  href={activeCert.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="certModalActionBtn"
+                  title="새 창에서 원본 이미지 열기"
+                >
+                  <ExternalLink size={16} />
+                  <span>새 창 열기</span>
+                </a>
+                <button
+                  type="button"
+                  className="certModalCloseBtn"
+                  onClick={() => setSelectedIdx(null)}
+                  aria-label="팝업 닫기"
+                >
+                  <X size={22} />
+                </button>
+              </div>
+            </div>
+
+            <div className="certModalBody">
+              <button
+                type="button"
+                className="certNavBtn prev"
+                onClick={() =>
+                  setSelectedIdx((prev) => (prev - 1 + CERTIFICATES.length) % CERTIFICATES.length)
+                }
+                aria-label="이전 인증서"
+              >
+                <ChevronLeft size={24} />
+              </button>
+
+              <img
+                src={activeCert.image}
+                alt={activeCert.title}
+                className="certModalImage"
+              />
+
+              <button
+                type="button"
+                className="certNavBtn next"
+                onClick={() => setSelectedIdx((prev) => (prev + 1) % CERTIFICATES.length)}
+                aria-label="다음 인증서"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </div>
+
+            <div className="certModalFooter">
+              <span>
+                발급기관: <strong>{activeCert.issuer}</strong> · {activeCert.date}
+              </span>
+              <span className="font-en" style={{ fontWeight: 700, color: '#0071e3' }}>
+                {selectedIdx + 1} / {CERTIFICATES.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </SubPageLayout>
   );
 }
