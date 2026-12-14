@@ -238,7 +238,7 @@ def build_ppt():
         ("참조 사이트", "https://www.dh82.co.kr/  (디자인 컨셉 · 4대 GNB 메뉴 구조 적용)"),
         ("배포 저장소", "https://github.com/xxodud/mseri.git  (main / gh-pages 자동 배포)"),
         ("3대 주력사업", "1. 측정대행   |   2. 대기 · 수질 · 악취   |   3. 환경 연구소 (R&D)"),
-        ("메인 영상 파일", "mseri-hero-bg.mp4  (1920×1080 FHD, 30fps, 15초 무한 루프)"),
+        ("메인 영상 파일", "mseri-hero-bg.mp4  (mseri_v3.mp4 기반 · 1920×1080 FHD, 30fps, 11초 루프)"),
         ("문서 특징", "캡처 이미지가 아닌 네이티브 도형·텍스트 상자·표 구성 (클릭 즉시 텍스트 수정 가능)"),
     ]
     my = 3.96
@@ -331,8 +331,8 @@ def build_ppt():
     # Bottom Spec Annotation Bar
     add_rect(s, 0, 6.58, 13.333, 0.92, fill_color=C_CLOUD, border_color=C_LINE)
     add_text(s, 0.55, 6.66, 12.2, 0.78,
-             "[기능 정의 — 히어로 백그라운드 영상]  파일명: public/videos/mseri-hero-bg.mp4 (1920×1080, 30fps, 15초 시ーム리스 루프, autoplay·loop·muted·playsInline)\n"
-             "• 3개 환경 시퀀스(청정 자연·대기 → 정밀 환경 R&D 연구실 → 청정 수질 광학) 자동 크로스페이드 재생  |  • 스크롤 시 상단 투명 헤더가 화이트 솔리드 테마로 전환",
+             "[기능 정의 — 히어로 백그라운드 영상]  파일명: public/videos/mseri-hero-bg.mp4 (mseri_v3.mp4 웹 최적화 · 1920×1080, 30fps, 11초 루프, autoplay·loop·muted·playsInline)\n"
+             "• 무음(+faststart) 웹 스트리밍 최적화 적용  |  • 스크롤 시 상단 투명 헤더가 화이트 솔리드 테마로 전환",
              size_pt=8.5, color=C_STEEL, line_space_pt=3)
 
     # =========================================================================

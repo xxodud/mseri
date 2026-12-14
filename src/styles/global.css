@@ -562,9 +562,9 @@ video {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 18, 34, 0.42) 0%,
-    rgba(6, 18, 34, 0.28) 45%,
-    rgba(5, 14, 26, 0.68) 100%
+    rgba(6, 18, 34, 0.56) 0%,
+    rgba(6, 18, 34, 0.26) 42%,
+    rgba(5, 14, 26, 0.76) 100%
   );
   z-index: 1;
 }
